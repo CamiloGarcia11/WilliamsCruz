@@ -1,21 +1,73 @@
-'use strict';
-
 'use client';
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Sparkles, PiggyBank, ArrowRight, Star, CheckCircle, Phone, Presentation } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Lock,
+  Phone,
+  PiggyBank,
+  Presentation,
+  Quote,
+  Sparkles,
+  Star,
+  TrendingDown,
+} from 'lucide-react';
 import SimuladorAhorro from '../components/interactive/SimuladorAhorro';
 import QuizFinanciero from '../components/interactive/QuizFinanciero';
-import Card3D from '../components/ui/Card3D';
-import ButtonPulse from '../components/ui/ButtonPulse';
 import AnimatedTitle from '../components/animations/AnimatedTitle';
 import FinancialEcosystem3D from '../components/interactive/FinancialEcosystem3D';
-import FloatingNetwork3D from '../components/interactive/FloatingNetwork3D';
-import Floating3DGeometries from '../components/interactive/Floating3DGeometries';
-import SubtleGridBg from '../components/animations/SubtleGridBg';
 import NewsModal from '../components/ui/NewsModal';
 import AudioPlayerCard from '../components/ui/AudioPlayerCard';
+
+const GUIDES = [
+  {
+    category: 'Educación Financiera',
+    title: '¿Con qué frecuencia deberías revisar tu crédito de vivienda?',
+    excerpt:
+      'Monitorear tu extracto bancario mensualmente te permite vigilar que cada peso adicional amortice directamente a capital y que los cobros de seguros se mantengan en los niveles correctos.',
+    readTime: '4 min de lectura',
+  },
+  {
+    category: 'Beneficios de Ley',
+    title: '¿Puedo usar la Ley de Vivienda si mi crédito es reciente?',
+    excerpt:
+      'Aplica de inmediato los beneficios de la Ley 546 de 1999 sin esperas innecesarias. Actuar tempranamente, incluso desde la primera cuota, te permite ahorrar la mayor cantidad de intereses futuros.',
+    readTime: '5 min de lectura',
+  },
+  {
+    category: 'Amortización Inteligente',
+    title: 'Abono inteligente vs. abono tradicional: diferencias clave',
+    excerpt:
+      'El abono inteligente reestructura legalmente el plazo completo y la amortización del crédito bancario, reduciendo años de cuotas e intereses frente a los abonos pasivos tradicionales.',
+    readTime: '6 min de lectura',
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    nombre: 'Andrés Morales',
+    banco: 'Davivienda',
+    ahorro: 'Redujo de 15 a 9 años',
+    texto:
+      'Estaba pagando una cuota altísima y sentía que todo se iba a intereses. Con la asesoría de Williams Cruz logré reducir 6 años de cuotas sin cambiarme de banco. Excelente servicio y muy transparente.',
+  },
+  {
+    nombre: 'Sandra Milena',
+    banco: 'Bancolombia',
+    ahorro: 'Ahorro de $38 millones',
+    texto:
+      'Mi banco no me explicaba cómo hacer abonos inteligentes de forma legal. Williams redactó toda la solicitud y en menos de 45 días ya tenía mi nuevo extracto con menos cuotas pendientes.',
+  },
+  {
+    nombre: 'Carlos E. Restrepo',
+    banco: 'Banco de Bogotá',
+    ahorro: 'Redujo 7.5 años de plazo',
+    texto:
+      'Excelente servicio. Hacen el estudio gratis y te dicen con exactitud cuánto ahorrarás. Todo el trámite es directo con tu banco actual. Muy satisfecho con el resultado y acompañamiento.',
+  },
+];
 
 export default function Home() {
   const scrollToSection = (id: string) => {
@@ -24,114 +76,88 @@ export default function Home() {
   };
 
   return (
-    <div style={{ position: 'relative', overflowX: 'hidden' }}>
-      {/* Panel de Notificaciones Pop-up al cargar la página */}
+    <div style={{ position: 'relative', overflowX: 'hidden', backgroundColor: 'var(--surface-canvas)' }}>
+      {/* Panel de Notificaciones al cargar la página */}
       <NewsModal />
-      
+
       {/* 1. HERO SECTION */}
-      <section
-        style={{
-          position: 'relative',
-          padding: '80px 0 100px 0',
-          background: 'radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%), radial-gradient(circle at 10% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 50%)',
-          borderBottom: '1px solid var(--border-light)',
-        }}
-      >
+      <section className="min-hero" aria-label="Presentación principal">
         <div className="container">
-          <div className="grid-2" style={{ alignItems: 'center' }}>
-            {/* Texto del Hero */}
+          <div className="grid-2" style={{ alignItems: 'center', gap: '48px' }}>
+            {/* Columna de texto */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}
             >
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  background: 'rgba(59, 130, 246, 0.08)',
-                  padding: '8px 16px',
-                  borderRadius: '20px',
-                  alignSelf: 'flex-start',
-                  fontSize: '13px',
-                  fontWeight: '700',
-                  color: 'var(--accent-blue)',
-                }}
-              >
-                <Sparkles size={16} /> Williams Cruz | Asesor Financiero en Reducción Hipotecaria
+              <div className="min-pill-eyebrow">
+                <Sparkles size={14} color="var(--brand-primary)" />
+                <span>Williams Cruz · Asesor Financiero en Reducción Hipotecaria</span>
               </div>
 
-              <AnimatedTitle
-                tag="h1"
-                style={{
-                  fontSize: '48px',
-                  fontWeight: '900',
-                  lineHeight: '1.15',
-                  color: 'var(--primary-dark)',
-                  letterSpacing: '-1px',
-                }}
-              >
-                Rediseñamos Futuros <br />
-                <span className="text-gradient-blue">Liberamos vidas</span>
+              <AnimatedTitle tag="h1" className="min-h1">
+                Rediseñamos Futuros,{' '}
+                <span style={{ color: 'var(--brand-primary)' }}>liberamos vidas</span>
               </AnimatedTitle>
 
-              <p style={{ fontSize: '17px', color: 'var(--text-medium)', lineHeight: '1.6' }}>
-                Con el respaldo de más de 1.000 profesionales aliados a nivel nacional, te ayudo a liberarte de la deuda hipotecaria a través de un sistema estratégico y humano que transforma el miedo financiero en confianza y tranquilidad.
+              <p className="min-lead">
+                Con el respaldo de más de 1.000 profesionales aliados a nivel nacional, te ayudamos a liberarte de tu deuda hipotecaria mediante un sistema estratégico y humano que transforma la incertidumbre en tranquilidad financiera.
               </p>
+
+              <div className="min-hero-note">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600, color: 'var(--ink-primary)', marginBottom: '4px' }}>
+                  <Lock size={15} color="var(--brand-primary)" />
+                  <span>Estudio Sin Costo · Ahorro de hasta el 40% en intereses</span>
+                </div>
+                <span>
+                  Si tienes un crédito de vivienda o leasing habitacional, solicita un análisis personalizado para descubrir cuánto tiempo e intereses puedes ahorrar en tu deuda actual.
+                </span>
+              </div>
+
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', paddingTop: '4px' }}>
+                <button
+                  type="button"
+                  className="min-btn min-btn-primary"
+                  onClick={() => scrollToSection('simulador-ahorro')}
+                >
+                  Auditar mi Crédito con Extracto
+                  <ArrowRight size={17} />
+                </button>
+                <button
+                  type="button"
+                  className="min-btn min-btn-outline"
+                  onClick={() => scrollToSection('servicios-categorias')}
+                >
+                  Ver Servicios
+                </button>
+              </div>
 
               <div
                 style={{
-                  padding: '16px 20px',
-                  background: 'var(--bg-light)',
-                  borderLeft: '4px solid var(--accent-yellow)',
-                  borderRadius: '0 8px 8px 0',
-                  fontSize: '14px',
-                  color: 'var(--text-medium)',
-                  fontWeight: '500',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  fontSize: '13px',
+                  color: 'var(--ink-muted)',
+                  paddingTop: '4px',
                 }}
               >
-                🔒 <strong>Estudio Sin Costo:</strong> Si tienes un crédito de vivienda o leasing habitacional, solicita un análisis personalizado para descubrir cuánto tiempo e intereses puedes ahorrar en tu deuda actual.
-                <div style={{ color: 'var(--accent-blue)', fontWeight: '700', marginTop: '6px' }}>
-                  📈 Ahorro de HASTA el 40% en intereses totales.
+                <div style={{ display: 'flex', gap: '2px' }} aria-label="Calificación 5 de 5">
+                  {Array.from({ length: 5 }).map((_, idx) => (
+                    <Star key={idx} size={14} fill="var(--brand-accent)" color="var(--brand-accent)" />
+                  ))}
                 </div>
-              </div>
-
-              <div style={{ display: 'flex', gap: '6px', alignItems: 'center', fontSize: '13px', color: 'var(--text-light)', fontWeight: '600' }}>
-                <span style={{ color: 'var(--accent-yellow)', fontSize: '18px' }}>★★★★★</span>
-                <span>Haciendo de Colombia un país de MENOS deudores y MÁS propietarios.</span>
-              </div>
-
-              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginTop: '12px' }}>
-                <ButtonPulse variant="primary" onClick={() => scrollToSection('simulador-ahorro')}>
-                  Auditar mi Crédito con Extracto <ArrowRight size={18} />
-                </ButtonPulse>
-                <ButtonPulse variant="outline" onClick={() => scrollToSection('servicios-categorias')} pulse={false}>
-                  Ver Servicios y Categorías
-                </ButtonPulse>
+                <span>Haciendo de Colombia un país de menos deudores y más propietarios.</span>
               </div>
             </motion.div>
 
-            {/* Elemento 3D Visual Hero - REDESIGNED WITH DYNAMIC 3D ECOSYSTEM */}
+            {/* Visual 3D en marco minimalista */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              style={{
-                display: 'flex',
-                justifyContent: 'center',
-                position: 'relative',
-                width: '100%',
-                maxWidth: '440px',
-                height: '380px',
-                borderRadius: '16px',
-                overflow: 'hidden',
-                boxShadow: 'var(--shadow-lg)',
-                border: '1px solid var(--border-light)',
-                alignSelf: 'center',
-                justifySelf: 'center',
-              }}
+              className="min-hero-visual"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
               <FinancialEcosystem3D />
             </motion.div>
@@ -139,193 +165,220 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. DIVISION DE SERVICIOS POR CATEGORIAS */}
-      <section id="servicios-categorias" style={{ position: 'relative', overflow: 'hidden', padding: '80px 0', backgroundColor: 'var(--bg-white)', borderBottom: '1px solid var(--border-light)' }}>
-        <SubtleGridBg />
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <span style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--accent-blue)', letterSpacing: '1px', textTransform: 'uppercase' }}>
-              Portafolio de Asesoría
-            </span>
-            <AnimatedTitle style={{ fontSize: '32px', fontWeight: '900', color: 'var(--primary-dark)', marginTop: '8px' }}>
+      {/* 2. SERVICIOS OFICIALES */}
+      <section id="servicios-categorias" className="min-section-subtle">
+        <div className="container">
+          <div className="min-section-header">
+            <span className="min-eyebrow">Portafolio de Asesoría</span>
+            <AnimatedTitle className="min-h2">
               Los 2 Servicios Oficiales de Susfinanzas SAS
             </AnimatedTitle>
-            <p style={{ color: 'var(--text-light)', marginTop: '8px', maxWidth: '650px', margin: '8px auto 0 auto' }}>
-              Asesoramos y gestionamos ante el banco para mejorar las condiciones de tu crédito hipotecario o leasing habitacional.
+            <p className="min-lead" style={{ fontSize: '16px' }}>
+              Asesoramos y gestionamos ante tu banco actual para mejorar las condiciones de tu crédito hipotecario o leasing habitacional.
             </p>
           </div>
 
-          <div className="grid-2">
-            {/* Categoría 1: Reducción del Tiempo */}
-            <Card3D variant="light" glowColor="blue">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', height: '100%', padding: '10px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ padding: '4px 10px', background: 'rgba(59, 130, 246, 0.08)', borderRadius: '20px', color: 'var(--accent-blue)', fontSize: '12px', fontWeight: '700' }}>
-                    SERVICIO 1 (PRINCIPAL)
-                  </span>
-                  <Shield color="var(--accent-blue)" size={24} />
+          <div className="grid-2" style={{ gap: '24px' }}>
+            {/* Servicio 1 */}
+            <article className="min-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                <span className="min-eyebrow">Servicio 01 · Principal</span>
+                <div
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    borderRadius: '10px',
+                    backgroundColor: 'var(--brand-primary-soft)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <TrendingDown size={20} color="var(--brand-primary)" />
                 </div>
-                
-                <div>
-                  <h3 style={{ fontSize: '22px', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '8px' }}>
-                    📉 Reducción del Tiempo e Intereses
-                  </h3>
-                  <p style={{ fontSize: '14px', color: 'var(--text-medium)', lineHeight: '1.6' }}>
-                    Negociamos ante tu banco actual aplicando la <strong>Ley 546 de 1999</strong> para recalcular la cuota y pagar la deuda de manera inteligente. Recortamos años de plazo y ahorramos intereses significativos sin cambiar de entidad ni hacer anticipos.
-                  </p>
-                </div>
-
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: 'var(--text-medium)', flex: 1 }}>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <CheckCircle size={16} color="var(--accent-blue)" /> Tu crédito permanece en tu banco actual.
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <CheckCircle size={16} color="var(--accent-blue)" /> Sin anticipos: cobro únicamente contra resultados positivos.
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <CheckCircle size={16} color="var(--accent-blue)" /> Cambio reflejado formalmente en el extracto oficial del banco.
-                  </li>
-                </ul>
-
-                <ButtonPulse variant="primary" onClick={() => scrollToSection('simulador-ahorro')} style={{ marginTop: '12px' }}>
-                  Auditar mi Crédito con Extracto
-                </ButtonPulse>
               </div>
-            </Card3D>
 
-            {/* Categoría 2: Cambio de UVR a Pesos */}
-            <Card3D variant="light" glowColor="yellow">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', height: '100%', padding: '10px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ padding: '4px 10px', background: 'rgba(245, 158, 11, 0.08)', borderRadius: '20px', color: 'var(--accent-yellow)', fontSize: '12px', fontWeight: '700' }}>
-                    SERVICIO 2 (ESTABILIDAD)
-                  </span>
-                  <PiggyBank color="var(--accent-yellow)" size={24} />
+              <h3 style={{ fontSize: '21px', fontWeight: 700, color: 'var(--ink-primary)', marginBottom: '12px', letterSpacing: '-0.015em' }}>
+                Reducción del Tiempo e Intereses
+              </h3>
+              <p style={{ fontSize: '15px', color: 'var(--ink-secondary)', lineHeight: 1.65, marginBottom: '24px' }}>
+                Negociamos ante tu banco actual aplicando la <strong>Ley 546 de 1999</strong> para recalcular la cuota y pagar la deuda de manera inteligente. Recortamos años de plazo y ahorramos intereses sin cambiar de entidad ni hacer anticipos.
+              </p>
+
+              <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '14px', color: 'var(--ink-secondary)', flex: 1 }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle2 size={16} color="var(--brand-primary)" />
+                  <span>Tu crédito permanece en tu banco actual.</span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle2 size={16} color="var(--brand-primary)" />
+                  <span>Sin anticipos: cobro únicamente contra resultados positivos.</span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle2 size={16} color="var(--brand-primary)" />
+                  <span>Cambio reflejado formalmente en el extracto oficial del banco.</span>
+                </li>
+              </ul>
+
+              <button
+                type="button"
+                className="min-btn min-btn-primary"
+                onClick={() => scrollToSection('simulador-ahorro')}
+                style={{ width: '100%' }}
+              >
+                Auditar mi Crédito con Extracto
+                <ArrowRight size={16} />
+              </button>
+            </article>
+
+            {/* Servicio 2 */}
+            <article className="min-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                <span className="min-eyebrow" style={{ color: 'var(--brand-accent)' }}>
+                  Servicio 02 · Estabilidad
+                </span>
+                <div
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    borderRadius: '10px',
+                    backgroundColor: 'var(--brand-accent-soft)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <PiggyBank size={20} color="var(--brand-accent)" />
                 </div>
-                
-                <div>
-                  <h3 style={{ fontSize: '22px', fontWeight: '800', color: 'var(--primary-dark)', marginBottom: '8px' }}>
-                    💵 Cambio de UVR a Pesos
-                  </h3>
-                  <p style={{ fontSize: '14px', color: 'var(--text-medium)', lineHeight: '1.6' }}>
-                    Gestionamos la conversión de créditos hipotecarios o leasing habitacionales pactados en Unidades de Valor Real (UVR) a Pesos colombianos, fijando una cuota constante y eliminando la incertidumbre por la inflación acumulada.
-                  </p>
-                </div>
-
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: 'var(--text-medium)', flex: 1 }}>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <CheckCircle size={16} color="var(--accent-yellow)" /> Blindaje frente al incremento futuro de la inflación (UVR).
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <CheckCircle size={16} color="var(--accent-yellow)" /> Cuota mensual fija y predecible durante toda la deuda.
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <CheckCircle size={16} color="var(--accent-yellow)" /> Trámite directo con la documentación oficial de tu banco.
-                  </li>
-                </ul>
-
-                <ButtonPulse variant="outline" onClick={() => scrollToSection('quiz-lead')} style={{ marginTop: '12px' }} pulse={false}>
-                  Consultar Cambio a Pesos
-                </ButtonPulse>
               </div>
-            </Card3D>
+
+              <h3 style={{ fontSize: '21px', fontWeight: 700, color: 'var(--ink-primary)', marginBottom: '12px', letterSpacing: '-0.015em' }}>
+                Cambio de UVR a Pesos
+              </h3>
+              <p style={{ fontSize: '15px', color: 'var(--ink-secondary)', lineHeight: 1.65, marginBottom: '24px' }}>
+                Gestionamos la conversión de créditos hipotecarios o leasing habitacionales pactados en Unidades de Valor Real (UVR) a Pesos colombianos, fijando una cuota constante y eliminando la incertidumbre por inflación.
+              </p>
+
+              <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 28px 0', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '14px', color: 'var(--ink-secondary)', flex: 1 }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle2 size={16} color="var(--brand-accent)" />
+                  <span>Blindaje frente al incremento futuro de la inflación (UVR).</span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle2 size={16} color="var(--brand-accent)" />
+                  <span>Cuota mensual fija y predecible durante toda la deuda.</span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle2 size={16} color="var(--brand-accent)" />
+                  <span>Trámite directo con la documentación oficial de tu banco.</span>
+                </li>
+              </ul>
+
+              <button
+                type="button"
+                className="min-btn min-btn-outline"
+                onClick={() => scrollToSection('quiz-lead')}
+                style={{ width: '100%' }}
+              >
+                Consultar Cambio a Pesos
+                <ArrowRight size={16} />
+              </button>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* 3. MÉTRICAS Y CASO DE ÉXITO DESTACADO */}
-      <section style={{ position: 'relative', overflow: 'hidden', padding: '80px 0', backgroundColor: '#0b1329', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
-        <Floating3DGeometries />
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <span style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--accent-yellow-bright)', letterSpacing: '1px', textTransform: 'uppercase' }}>
-              Experiencia y Respaldo Institucional
-            </span>
-            <AnimatedTitle style={{ fontSize: '32px', fontWeight: '900', color: '#ffffff', marginTop: '8px' }}>
-              Susfinanzas SAS: Trayectoria y Confianza desde 2012
+      {/* 3. TRAYECTORIA Y RESPALDO INSTITUCIONAL */}
+      <section className="min-section-dark">
+        <div className="container">
+          <div className="min-section-header">
+            <span className="min-eyebrow min-eyebrow-dark">Experiencia y Respaldo Institucional</span>
+            <AnimatedTitle className="min-h2 min-h2-dark">
+              Susfinanzas SAS: Trayectoria desde 2012
             </AnimatedTitle>
-            <p style={{ color: 'rgba(255, 255, 255, 0.75)', marginTop: '8px', maxWidth: '650px', margin: '8px auto 0 auto', lineHeight: '1.6' }}>
+            <p style={{ color: 'var(--ink-inverse-muted)', fontSize: '16px', lineHeight: 1.65 }}>
               Fundada en 2012 por <strong>Carlos Ernesto Puyo</strong> y <strong>Jorge Salazar</strong>. Somos una compañía privada amparada en la Ley 546 de 1999, supervisada por <strong>Supersociedades</strong> y con <strong>marca registrada</strong> de uso exclusivo.
             </p>
           </div>
 
-
-          <div className="grid-2" style={{ alignItems: 'center' }}>
-            {/* Lado izquierdo: Caso de éxito destacado */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-              <div style={{ background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(59, 130, 246, 0.25)', boxShadow: 'var(--shadow-lg)' }}>
-                <span style={{ display: 'block', fontSize: '12px', fontWeight: '800', color: 'var(--accent-yellow-bright)', textTransform: 'uppercase', marginBottom: '12px', letterSpacing: '0.5px' }}>
-                  ★ Caso de Éxito Destacado
-                </span>
-                <p style={{ fontSize: '16px', color: 'rgba(255, 255, 255, 0.85)', fontStyle: 'italic', lineHeight: '1.6', marginBottom: '20px' }}>
-                  "Muchas gracias por el acompañamiento; la verdad es que ha sido una asesoría en la que hemos podido confiar plenamente y los resultados son reales. ¡Gracias de corazón por ayudarnos a reducir nuestra hipoteca!"
+          <div className="grid-2" style={{ alignItems: 'center', gap: '48px' }}>
+            {/* Columna izquierda: Testimonio editorial y métricas */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+              <blockquote className="min-card-dark" style={{ margin: 0 }}>
+                <Quote size={20} color="#93c5fd" style={{ marginBottom: '14px' }} />
+                <p style={{ fontSize: '16px', color: 'rgba(255, 255, 255, 0.9)', fontStyle: 'italic', lineHeight: 1.7, marginBottom: '20px' }}>
+                  &ldquo;Muchas gracias por el acompañamiento; la verdad es que ha sido una asesoría en la que hemos podido confiar plenamente y los resultados son reales. ¡Gracias de corazón por ayudarnos a reducir nuestra hipoteca!&rdquo;
                 </p>
-                <div style={{ fontWeight: '700', color: '#ffffff', fontSize: '15px' }}>Familia Velásquez Vásquez</div>
-                <div style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.5)' }}>Beneficiados con Reducción de Plazo</div>
-              </div>
+                <footer>
+                  <div style={{ fontWeight: 700, color: '#ffffff', fontSize: '15px' }}>Familia Velásquez Vásquez</div>
+                  <div style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.55)' }}>Caso de éxito · Reducción de plazo</div>
+                </footer>
+              </blockquote>
 
-              {/* Estadísticas en barras */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '6px', fontWeight: '700', color: '#ffffff' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '8px', fontWeight: 600 }}>
                     <span>Plazos Acortados (Hasta 25 años)</span>
-                    <span style={{ color: 'var(--accent-yellow-bright)' }}>99% Efectividad</span>
+                    <span style={{ color: '#fbbf24' }}>99% Efectividad</span>
                   </div>
-                  <div style={{ width: '100%', height: '10px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '5px', overflow: 'hidden' }}>
-                    <div style={{ width: '99%', height: '100%', background: 'var(--accent-yellow)', borderRadius: '5px' }} />
+                  <div className="min-progress-track">
+                    <div className="min-progress-fill-amber" style={{ width: '99%' }} />
                   </div>
                 </div>
 
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '6px', fontWeight: '700', color: '#ffffff' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '8px', fontWeight: 600 }}>
                     <span>Procesos Exitosos (+22.000 Familias)</span>
-                    <span style={{ color: 'var(--accent-blue)' }}>95% Satisfacción</span>
+                    <span style={{ color: '#93c5fd' }}>95% Satisfacción</span>
                   </div>
-                  <div style={{ width: '100%', height: '10px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '5px', overflow: 'hidden' }}>
-                    <div style={{ width: '95%', height: '100%', background: 'var(--accent-blue)', borderRadius: '5px' }} />
+                  <div className="min-progress-track">
+                    <div className="min-progress-fill-blue" style={{ width: '95%' }} />
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Lado derecho: Imagen de Equipo Aliado */}
+            {/* Columna derecha: Imagen de equipo y 2 cifras clave */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'center' }}>
-              <Card3D variant="dark" glowColor="blue" maxRotation={6} style={{ padding: '0px', overflow: 'hidden', width: '100%', maxWidth: '420px', border: '1px solid rgba(59, 130, 246, 0.2)' }}>
-                <div 
-                  style={{ 
-                    position: 'relative', 
-                    width: '100%', 
-                    borderRadius: '16px',
-                    overflow: 'hidden',
-                    background: '#0f172a',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: 'var(--shadow-lg)'
+              <div
+                style={{
+                  width: '100%',
+                  maxWidth: '440px',
+                  borderRadius: 'var(--radius-lg)',
+                  overflow: 'hidden',
+                  border: '1px solid var(--hairline-dark)',
+                  backgroundColor: 'var(--surface-dark-elevated)',
+                }}
+              >
+                <img
+                  src="/aliado.png"
+                  alt="Nuestro Equipo, Tu Aliado Financiero"
+                  style={{
+                    width: '100%',
+                    height: 'auto',
+                    display: 'block',
+                    objectFit: 'cover',
+                    objectPosition: 'center 15%',
                   }}
-                >
-                  <img
-                    src="/aliado.png"
-                    alt="Nuestro Equipo, Tu Aliado Financiero"
-                    style={{ 
-                      width: '100%', 
-                      height: 'auto', 
-                      display: 'block',
-                      objectFit: 'cover',
-                      objectPosition: 'center 15%'
-                    }}
-                  />
-                </div>
-              </Card3D>
+                />
+              </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', width: '100%', maxWidth: '420px' }}>
-                <div style={{ background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', padding: '16px', borderRadius: '12px', textAlign: 'center', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                  <span style={{ display: 'block', fontSize: '24px', fontWeight: '900', color: 'var(--accent-blue)' }}>+22k</span>
-                  <span style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.5)', fontWeight: '700' }}>Casos de Éxito</span>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', width: '100%', maxWidth: '440px' }}>
+                <div className="min-card-dark" style={{ padding: '20px', textAlign: 'center' }}>
+                  <span style={{ display: 'block', fontSize: '26px', fontWeight: 800, color: '#93c5fd', letterSpacing: '-0.02em' }}>
+                    +22k
+                  </span>
+                  <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.6)', fontWeight: 500 }}>
+                    Casos de Éxito
+                  </span>
                 </div>
-                <div style={{ background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', padding: '16px', borderRadius: '12px', textAlign: 'center', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                  <span style={{ display: 'block', fontSize: '24px', fontWeight: '900', color: 'var(--accent-yellow-bright)' }}>Ley 546</span>
-                  <span style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.5)', fontWeight: '700' }}>Amparo Jurídico</span>
+                <div className="min-card-dark" style={{ padding: '20px', textAlign: 'center' }}>
+                  <span style={{ display: 'block', fontSize: '26px', fontWeight: 800, color: '#fbbf24', letterSpacing: '-0.02em' }}>
+                    Ley 546
+                  </span>
+                  <span style={{ fontSize: '12px', color: 'rgba(255, 255, 255, 0.6)', fontWeight: 500 }}>
+                    Amparo Jurídico
+                  </span>
                 </div>
               </div>
             </div>
@@ -334,18 +387,15 @@ export default function Home() {
       </section>
 
       {/* 4. DIAGNÓSTICO Y AUDITORÍA DE REDUCCIÓN HIPOTECARIA */}
-      <section id="simulador-ahorro" style={{ position: 'relative', overflow: 'hidden', padding: '80px 0' }}>
-        <SubtleGridBg />
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-            <span style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--accent-blue)', letterSpacing: '1px', textTransform: 'uppercase' }}>
-              Estudio Gratuito Bajo la Ley 546 de 1999
-            </span>
-            <AnimatedTitle style={{ fontSize: '34px', fontWeight: '900', color: 'var(--primary-dark)', marginTop: '8px' }}>
+      <section id="simulador-ahorro" className="min-section">
+        <div className="container">
+          <div className="min-section-header" style={{ marginBottom: '44px' }}>
+            <span className="min-eyebrow">Estudio Gratuito · Ley 546 de 1999</span>
+            <AnimatedTitle className="min-h2">
               Diagnóstico y Auditoría de Reducción Hipotecaria
             </AnimatedTitle>
-            <p style={{ color: 'var(--text-light)', marginTop: '10px', maxWidth: '640px', margin: '10px auto 0 auto', fontSize: '15.5px', lineHeight: '1.5' }}>
-              Los bancos no revelan cómo pagar menos cuotas ni cobran seguros justos. Evaluamos tu extracto de forma confidencial para estructurar tu propuesta de ahorro sin ningún costo ni anticipos.
+            <p className="min-lead" style={{ fontSize: '16px' }}>
+              Evaluamos tu extracto de forma confidencial para estructurar tu propuesta de ahorro sin ningún costo ni anticipos.
             </p>
           </div>
 
@@ -354,128 +404,87 @@ export default function Home() {
       </section>
 
       {/* 5. GUÍAS E INFORMACIÓN FINANCIERA */}
-      <section style={{ position: 'relative', overflow: 'hidden', padding: '80px 0', backgroundColor: 'var(--bg-light)', borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)' }}>
-        <SubtleGridBg />
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <span style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--accent-blue)', letterSpacing: '1px', textTransform: 'uppercase' }}>
-              Guías y Recursos
-            </span>
-            <AnimatedTitle style={{ fontSize: '32px', fontWeight: '900', color: 'var(--primary-dark)', marginTop: '8px' }}>
+      <section className="min-section-subtle">
+        <div className="container">
+          <div className="min-section-header">
+            <span className="min-eyebrow">Guías y Recursos</span>
+            <AnimatedTitle className="min-h2">
               Educación e Información Financiera
             </AnimatedTitle>
-            <p style={{ color: 'var(--text-light)', marginTop: '8px', maxWidth: '600px', margin: '8px auto 0 auto' }}>
+            <p className="min-lead" style={{ fontSize: '16px' }}>
               Decisiones inteligentes y transparentes para proteger tu patrimonio de vivienda.
             </p>
           </div>
 
-          <div className="grid-3">
-            {/* Guía 1 */}
-            <Card3D variant="light" glowColor="blue">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', height: '100%', padding: '10px' }}>
-                <span style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--accent-blue)', textTransform: 'uppercase' }}>
-                  Educación Financiera
+          <div className="grid-3" style={{ gap: '24px' }}>
+            {GUIDES.map((guide) => (
+              <article key={guide.title} className="min-card">
+                <span className="min-eyebrow" style={{ marginBottom: '12px' }}>
+                  {guide.category}
                 </span>
-                <h3 style={{ fontSize: '18px', fontWeight: '800', color: 'var(--primary-dark)', lineHeight: '1.3' }}>
-                  ¿Con qué frecuencia deberías revisar tu crédito de vivienda?
+                <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--ink-primary)', lineHeight: 1.35, marginBottom: '12px' }}>
+                  {guide.title}
                 </h3>
-                <p style={{ fontSize: '13.5px', color: 'var(--text-medium)', lineHeight: '1.6', flex: 1 }}>
-                  Mantener el control de tu crédito no debe ser un misterio. Monitorear tu extracto bancario mensualmente te permite vigilar que cada peso adicional amortice directamente a capital y que los cobros de seguros se mantengan en los niveles correctos para proteger tu dinero a largo plazo.
+                <p style={{ fontSize: '14px', color: 'var(--ink-secondary)', lineHeight: 1.65, flex: 1, marginBottom: '20px' }}>
+                  {guide.excerpt}
                 </p>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-light)', paddingTop: '12px', marginTop: '8px' }}>
-                  <span style={{ fontSize: '12px', color: 'var(--text-light)', fontWeight: '600' }}>Lectura: 4 min</span>
-                  <a href="#quiz-lead" style={{ fontSize: '13px', fontWeight: '700', color: 'var(--accent-blue)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    borderTop: '1px solid var(--hairline)',
+                    paddingTop: '16px',
+                    fontSize: '13px',
+                  }}
+                >
+                  <span style={{ color: 'var(--ink-muted)' }}>{guide.readTime}</span>
+                  <a
+                    href="#quiz-lead"
+                    className="min-link"
+                    style={{
+                      fontWeight: 600,
+                      color: 'var(--brand-primary)',
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                    }}
+                  >
                     Consultar gratis <ArrowRight size={14} />
                   </a>
                 </div>
-              </div>
-            </Card3D>
-
-            {/* Guía 2 */}
-            <Card3D variant="light" glowColor="yellow">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', height: '100%', padding: '10px' }}>
-                <span style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--accent-yellow)', textTransform: 'uppercase' }}>
-                  Beneficios de Ley
-                </span>
-                <h3 style={{ fontSize: '18px', fontWeight: '800', color: 'var(--primary-dark)', lineHeight: '1.3' }}>
-                  ¿Puedo usar la Ley de Vivienda si mi crédito es reciente?
-                </h3>
-                <p style={{ fontSize: '13.5px', color: 'var(--text-medium)', lineHeight: '1.6', flex: 1 }}>
-                  Aplica de inmediato los beneficios de la Ley 546 de 1999 sin esperas innecesarias. Actuar tempranamente, incluso desde la primera cuota, te permite ahorrar la mayor cantidad de intereses futuros, reduciendo significativamente los plazos y protegiendo tu patrimonio familiar.
-                </p>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-light)', paddingTop: '12px', marginTop: '8px' }}>
-                  <span style={{ fontSize: '12px', color: 'var(--text-light)', fontWeight: '600' }}>Lectura: 5 min</span>
-                  <a href="#quiz-lead" style={{ fontSize: '13px', fontWeight: '700', color: 'var(--accent-blue)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    Consultar gratis <ArrowRight size={14} />
-                  </a>
-                </div>
-              </div>
-            </Card3D>
-
-            {/* Guía 3 */}
-            <Card3D variant="light" glowColor="blue">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', height: '100%', padding: '10px' }}>
-                <span style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--accent-blue)', textTransform: 'uppercase' }}>
-                  Amortización Inteligente
-                </span>
-                <h3 style={{ fontSize: '18px', fontWeight: '800', color: 'var(--primary-dark)', lineHeight: '1.3' }}>
-                  Abono inteligente vs. abono tradicional: diferencias clave
-                </h3>
-                <p style={{ fontSize: '13.5px', color: 'var(--text-medium)', lineHeight: '1.6', flex: 1 }}>
-                  El abono inteligente reestructura legalmente el plazo completo y la amortización del crédito bancario, logrando reducir años de cuotas e intereses. Los abonos tradicionales simples solo reducen la deuda de ese mes de forma pasiva, sin alterar la carga financiera a largo plazo.
-                </p>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-light)', paddingTop: '12px', marginTop: '8px' }}>
-                  <span style={{ fontSize: '12px', color: 'var(--text-light)', fontWeight: '600' }}>Lectura: 6 min</span>
-                  <a href="#quiz-lead" style={{ fontSize: '13px', fontWeight: '700', color: 'var(--accent-blue)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    Consultar gratis <ArrowRight size={14} />
-                  </a>
-                </div>
-              </div>
-            </Card3D>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5.5 SECCIÓN DE DIAPOSITIVAS INTERACTIVAS (GOOGLE SLIDES) */}
-      <section style={{ position: 'relative', overflow: 'hidden', padding: '80px 0', backgroundColor: 'var(--bg-light)', borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)' }}>
-        <SubtleGridBg />
-        <div className="container" style={{ position: 'relative', zIndex: 1, maxWidth: '980px' }}>
-          
-          <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-            <span style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--accent-blue)', letterSpacing: '1px', textTransform: 'uppercase' }}>
-              Presentación Interactiva
-            </span>
-            <AnimatedTitle style={{ fontSize: '32px', fontWeight: '900', color: 'var(--primary-dark)', marginTop: '8px' }}>
+      {/* 6. PRESENTACIÓN INTERACTIVA (GOOGLE SLIDES) */}
+      <section className="min-section">
+        <div className="container" style={{ maxWidth: '980px' }}>
+          <div className="min-section-header" style={{ marginBottom: '40px' }}>
+            <span className="min-eyebrow">Presentación Interactiva</span>
+            <AnimatedTitle className="min-h2">
               Guía de Reducción Hipotecaria y Ley de Vivienda
             </AnimatedTitle>
-            <p style={{ color: 'var(--text-medium)', maxWidth: '680px', margin: '10px auto 0 auto', fontSize: '15px', lineHeight: '1.6' }}>
-              Explora nuestras diapositivas oficiales para conocer a fondo cómo aplicar la Ley 546 de 1999, recalcular tu crédito y ahorrar millones en intereses.
+            <p className="min-lead" style={{ fontSize: '16px' }}>
+              Explora nuestras diapositivas oficiales para conocer cómo aplicar la Ley 546 de 1999, recalcular tu crédito y ahorrar millones en intereses.
             </p>
           </div>
 
-          <Card3D variant="light" glowColor="blue" style={{ padding: '0px', overflow: 'hidden', width: '100%', border: '1px solid var(--border-light)', boxShadow: 'var(--shadow-xl)' }}>
-            <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-light)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#ffffff' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ef4444' }} />
-                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#f59e0b' }} />
-                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10b981' }} />
-                <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--primary-dark)', marginLeft: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Presentation size={16} color="var(--accent-blue)" /> Presentación Oficial Susfinanzas SAS
-                </span>
-              </div>
-              <span style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-light)', background: 'var(--bg-light)', padding: '4px 12px', borderRadius: '12px' }}>
-                Diapositivas Interactivas
+          <div className="min-media-frame">
+            <div className="min-media-caption">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <Presentation size={16} color="var(--brand-primary)" />
+                Presentación Oficial Susfinanzas SAS
+              </span>
+              <span style={{ fontSize: '12px', color: 'var(--ink-muted)', fontWeight: 500 }}>
+                Diapositivas interactivas
               </span>
             </div>
 
-            <div 
-              style={{ 
-                position: 'relative', 
-                width: '100%', 
-                aspectRatio: '16/9',
-                background: '#000000',
-              }}
-            >
+            <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', background: '#000000' }}>
               <iframe
                 src="https://docs.google.com/presentation/d/e/2PACX-1vQv2ATzZjdmbjljfIDFaOybnS3oCAdCW81FZER6D6ZHid4P_aSwXfUM5YVilNzWzQ/embed?start=false&loop=true&delayms=5000"
                 title="Presentación Susfinanzas SAS - Ley de Vivienda"
@@ -486,48 +495,39 @@ export default function Home() {
                 style={{ border: 'none', position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
               />
             </div>
-          </Card3D>
-
+          </div>
         </div>
       </section>
 
-      {/* 6. QUIZ FUNNEL PARA CAPTAR LEADS */}
-      <section
-        id="quiz-lead"
-        style={{
-          position: 'relative',
-          overflow: 'hidden',
-          padding: '80px 0',
-          background: 'linear-gradient(135deg, var(--primary-navy) 0%, var(--primary-dark) 100%)',
-          color: '#ffffff',
-        }}
-      >
-        <FloatingNetwork3D />
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-
-          <div className="grid-2" style={{ alignItems: 'center' }}>
+      {/* 7. QUIZ FUNNEL PARA CAPTAR LEADS */}
+      <section id="quiz-lead" className="min-section-dark">
+        <div className="container">
+          <div className="grid-2" style={{ alignItems: 'center', gap: '48px' }}>
             <div>
-              <span style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--accent-yellow-bright)', letterSpacing: '1px', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
+              <span className="min-eyebrow min-eyebrow-dark" style={{ marginBottom: '12px' }}>
                 Estudio Financiero Sin Costo
               </span>
-              <AnimatedTitle style={{ fontSize: '36px', fontWeight: '900', color: '#ffffff', marginBottom: '20px' }}>
+              <AnimatedTitle className="min-h2 min-h2-dark" style={{ marginBottom: '16px' }}>
                 ¿Califica tu crédito para reducción de plazo?
               </AnimatedTitle>
-              <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '16px', lineHeight: '1.6', marginBottom: '24px' }}>
+              <p style={{ color: 'var(--ink-inverse-muted)', fontSize: '16px', lineHeight: 1.65, marginBottom: '28px' }}>
                 No todos los créditos son iguales. Responde estas 5 preguntas rápidas para que Williams Cruz y su equipo calculen la viabilidad de tu caso y presenten una propuesta de optimización.
               </p>
-              
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                {['Estudio financiero 100% gratis', 'Respuesta en menos de 24 horas hábiles', 'Análisis personalizado bajo la Ley 546 de 1999'].map((item) => (
-                  <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '15px', color: 'rgba(255,255,255,0.85)' }}>
-                    <CheckCircle size={18} color="var(--accent-yellow-bright)" />
-                    {item}
+
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                {[
+                  'Estudio financiero 100% gratis',
+                  'Respuesta en menos de 24 horas hábiles',
+                  'Análisis personalizado bajo la Ley 546 de 1999',
+                ].map((item) => (
+                  <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '15px', color: 'rgba(255, 255, 255, 0.88)' }}>
+                    <CheckCircle2 size={18} color="#93c5fd" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Quiz Dinámico */}
             <div style={{ display: 'flex', justifyContent: 'center' }}>
               <QuizFinanciero />
             </div>
@@ -535,220 +535,83 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. VIDEOS DE PRESENTACIÓN Y TESTIMONIOS CON TILT 3D */}
-      <section style={{ position: 'relative', overflow: 'hidden', padding: '80px 0', backgroundColor: 'var(--bg-white)' }}>
-        <SubtleGridBg />
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-            <AnimatedTitle style={{ fontSize: '32px', fontWeight: '900', color: 'var(--primary-dark)' }}>
+      {/* 8. VIDEOS, AUDIOS Y OPINIONES DE CLIENTES */}
+      <section className="min-section-subtle" style={{ borderBottom: 'none' }}>
+        <div className="container">
+          <div className="min-section-header">
+            <span className="min-eyebrow">Casos Reales y Multimedia</span>
+            <AnimatedTitle className="min-h2">
               Videos, Audios y Opiniones de Clientes
             </AnimatedTitle>
-            <p style={{ color: 'var(--text-light)', marginTop: '8px', maxWidth: '680px', margin: '8px auto 0 auto' }}>
-              Conoce en detalle cómo trabajamos en Susfinanzas SAS, nuestro procedimiento legal bajo la Ley 546 de 1999, notas de voz de asesoría y las opiniones de clientes satisfechos.
+            <p className="min-lead" style={{ fontSize: '16px' }}>
+              Conoce nuestro procedimiento legal bajo la Ley 546 de 1999, notas de audio explicativas y testimonios reales de clientes.
             </p>
           </div>
 
-          {/* Videos de Presentación y Testimonios */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '40px', marginBottom: '48px', width: '100%' }}>
-            
-            {/* FILA 1: VIDEO DE PRESENTACIÓN (HORIZONTAL 16:9) */}
-            <div style={{ width: '100%', maxWidth: '980px', margin: '0 auto' }}>
-              <Card3D variant="light" glowColor="yellow" style={{ padding: '0px', overflow: 'hidden', width: '100%', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column' }}>
-                <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--border-light)', display: 'flex', alignItems: 'center', gap: '8px', background: '#ffffff' }}>
-                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ef4444' }} />
-                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#f59e0b' }} />
-                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10b981' }} />
-                  <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--primary-dark)', marginLeft: '6px' }}>
-                    🏢 Video de Presentación Institucional
-                  </span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '40px', marginBottom: '56px' }}>
+            {/* Video de presentación 16:9 */}
+            <div style={{ width: '100%', maxWidth: '920px', margin: '0 auto' }}>
+              <div className="min-media-frame">
+                <div className="min-media-caption">
+                  <span>Video de Presentación Institucional</span>
+                  <span style={{ fontSize: '12px', color: 'var(--ink-muted)', fontWeight: 500 }}>Susfinanzas SAS</span>
                 </div>
-                <div 
-                  style={{ 
-                    position: 'relative', 
-                    width: '100%', 
-                    aspectRatio: '16/9',
-                    background: '#000000',
-                  }}
-                >
-                  <video 
-                    src="/Presentacion1.mp4" 
-                    controls 
+                <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', background: '#000000' }}>
+                  <video
+                    src="/Presentacion1.mp4"
+                    controls
                     playsInline
                     preload="metadata"
                     style={{ width: '100%', height: '100%', objectFit: 'contain', position: 'absolute', top: 0, left: 0 }}
                   />
                 </div>
-                {/* Números de Contacto abajo del video */}
-                <div style={{ padding: '12px 10px', backgroundColor: 'var(--bg-light)', borderTop: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center', marginTop: 'auto' }}>
-                  <span style={{ fontSize: '10.5px', fontWeight: '800', color: 'var(--primary-dark)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                    📞 Asesórate por WhatsApp:
-                  </span>
-                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'center', width: '100%' }}>
-                    <a
-                      href="https://wa.me/573169773057?text=Hola!%20Vi%20el%20video%20de%20presentaci%C3%B3n%20y%20deseo%20asesor%C3%ADa."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                        background: '#25D366',
-                        color: '#ffffff',
-                        padding: '6px 16px',
-                        borderRadius: '20px',
-                        fontSize: '12px',
-                        fontWeight: '700',
-                        textDecoration: 'none',
-                        boxShadow: 'var(--shadow-sm)',
-                      }}
-                    >
-                      <Phone size={12} /> WhatsApp: 316 977 3057
-                    </a>
-                  </div>
-                </div>
-              </Card3D>
+              </div>
             </div>
 
-            {/* FILA 2: 2 VIDEOS VERTICALES DE OPINIÓN (9:16) */}
+            {/* 2 Videos verticales de opinión (9:16) */}
             <div className="video-cards-flex-row">
-
-              {/* Video 2: Local Video Opinión 1 (Vertical - Estilo Reel/Shorts) */}
               <div className="video-card-vertical-wrapper">
-                <Card3D variant="light" glowColor="yellow" style={{ padding: '0px', overflow: 'hidden', width: '100%', height: '100%', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ padding: '14px 16px', borderTop: '1px solid var(--border-light)', display: 'flex', alignItems: 'center', gap: '8px', background: '#ffffff' }}>
-                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ef4444' }} />
-                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#f59e0b' }} />
-                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10b981' }} />
-                    <span style={{ fontSize: '12.5px', fontWeight: '700', color: 'var(--text-medium)', marginLeft: '6px' }}>
-                      📱 Opinión (Estudio Hipoteca)
-                    </span>
+                <div className="min-media-frame" style={{ height: '100%' }}>
+                  <div className="min-media-caption">
+                    <span>Opinión · Estudio Hipoteca</span>
                   </div>
-                  <div 
-                    style={{ 
-                      position: 'relative', 
-                      width: '100%', 
-                      aspectRatio: '9/16',
-                      background: '#000000',
-                    }}
-                  >
-                    <video 
-                      src="/opinion.mp4" 
-                      controls 
+                  <div style={{ position: 'relative', width: '100%', aspectRatio: '9/16', background: '#000000' }}>
+                    <video
+                      src="/opinion.mp4"
+                      controls
                       playsInline
                       preload="metadata"
                       style={{ width: '100%', height: '100%', objectFit: 'contain', position: 'absolute', top: 0, left: 0 }}
                     />
                   </div>
-                  {/* Números de Contacto abajo del video */}
-                  <div style={{ padding: '12px 10px', backgroundColor: 'var(--bg-light)', borderTop: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center', marginTop: 'auto' }}>
-                    <span style={{ fontSize: '10.5px', fontWeight: '800', color: 'var(--primary-dark)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                      📞 Asesórate por WhatsApp:
-                    </span>
-                    <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'center', width: '100%' }}>
-                      <a
-                        href="https://wa.me/573169773057?text=Hola!%20Vi%20el%20video%20de%20opini%C3%B3n%20sobre%20el%20estudio%20de%20hipoteca%20y%20deseo%20asesor%C3%ADa."
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                          background: '#25D366',
-                          color: '#ffffff',
-                          padding: '6px 14px',
-                          borderRadius: '20px',
-                          fontSize: '11.5px',
-                          fontWeight: '700',
-                          textDecoration: 'none',
-                          boxShadow: 'var(--shadow-sm)',
-                        }}
-                      >
-                        <Phone size={12} /> WhatsApp: 316 977 3057
-                      </a>
-                    </div>
-                  </div>
-                </Card3D>
+                </div>
               </div>
 
-              {/* Video 3: Local Video Opinión 2 (Vertical - Estilo Reel/Shorts) */}
               <div className="video-card-vertical-wrapper">
-                <Card3D variant="light" glowColor="blue" style={{ padding: '0px', overflow: 'hidden', width: '100%', height: '100%', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--border-light)', display: 'flex', alignItems: 'center', gap: '8px', background: '#ffffff' }}>
-                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ef4444' }} />
-                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#f59e0b' }} />
-                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10b981' }} />
-                    <span style={{ fontSize: '12.5px', fontWeight: '700', color: 'var(--text-medium)', marginLeft: '6px' }}>
-                      📱 Opinión (Ahorro Logrado)
-                    </span>
+                <div className="min-media-frame" style={{ height: '100%' }}>
+                  <div className="min-media-caption">
+                    <span>Opinión · Ahorro Logrado</span>
                   </div>
-                  <div 
-                    style={{ 
-                      position: 'relative', 
-                      width: '100%', 
-                      aspectRatio: '9/16',
-                      background: '#000000',
-                    }}
-                  >
-                    <video 
-                      src="/opinion_2.mp4" 
-                      controls 
+                  <div style={{ position: 'relative', width: '100%', aspectRatio: '9/16', background: '#000000' }}>
+                    <video
+                      src="/opinion_2.mp4"
+                      controls
                       playsInline
                       preload="metadata"
                       style={{ width: '100%', height: '100%', objectFit: 'contain', position: 'absolute', top: 0, left: 0 }}
                     />
                   </div>
-                  {/* Números de Contacto abajo del video */}
-                  <div style={{ padding: '12px 10px', backgroundColor: 'var(--bg-light)', borderTop: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center', marginTop: 'auto' }}>
-                    <span style={{ fontSize: '10.5px', fontWeight: '800', color: 'var(--primary-dark)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                      📞 Asesórate por WhatsApp:
-                    </span>
-                    <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'center', width: '100%' }}>
-                      <a
-                        href="https://wa.me/573169773057?text=Hola!%20Vi%20el%20video%20de%20opini%C3%B3n%20sobre%20el%20ahorro%20logrado%20y%20deseo%20asesor%C3%ADa."
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                          background: '#25D366',
-                          color: '#ffffff',
-                          padding: '6px 14px',
-                          borderRadius: '20px',
-                          fontSize: '11.5px',
-                          fontWeight: '700',
-                          textDecoration: 'none',
-                          boxShadow: 'var(--shadow-sm)',
-                        }}
-                      >
-                        <Phone size={12} /> WhatsApp: 316 977 3057
-                      </a>
-                    </div>
-                  </div>
-                </Card3D>
+                </div>
               </div>
-
             </div>
 
-            {/* FILA 2: VIDEO TESTIMONIO DE ÉXITO REAL (HORIZONTAL 16:9) */}
+            {/* Video testimonio YouTube 16:9 */}
             <div style={{ width: '100%', maxWidth: '820px', margin: '0 auto' }}>
-              <Card3D variant="light" glowColor="blue" style={{ padding: '0px', overflow: 'hidden', width: '100%', border: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column' }}>
-                <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-light)', display: 'flex', alignItems: 'center', gap: '8px', background: '#ffffff' }}>
-                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ef4444' }} />
-                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#f59e0b' }} />
-                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10b981' }} />
-                  <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--primary-dark)', marginLeft: '8px' }}>
-                    🎥 Video Testimonio: Experiencia de Éxito Real
-                  </span>
+              <div className="min-media-frame">
+                <div className="min-media-caption">
+                  <span>Video Testimonio · Experiencia de Éxito Real</span>
                 </div>
-                <div 
-                  style={{ 
-                    position: 'relative', 
-                    width: '100%', 
-                    aspectRatio: '16/9',
-                    background: '#000000',
-                  }}
-                >
+                <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', background: '#000000' }}>
                   <iframe
                     width="100%"
                     height="100%"
@@ -760,127 +623,84 @@ export default function Home() {
                     style={{ border: 'none', position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
                   />
                 </div>
-                {/* Botón WhatsApp para consultar sobre testimonios */}
-                <div style={{ padding: '12px 10px', backgroundColor: 'var(--bg-light)', borderTop: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center', marginTop: 'auto' }}>
-                  <span style={{ fontSize: '10.5px', fontWeight: '800', color: 'var(--primary-dark)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                    📈 Resultados de reducción de plazo:
-                  </span>
+              </div>
+            </div>
+
+            {/* Audio explicativo */}
+            <div style={{ width: '100%', maxWidth: '920px', margin: '0 auto' }}>
+              <AudioPlayerCard
+                src="/audio_2.mpeg"
+                title="'El Ritmo de tu Ahorro' - Canción Oficial Susfinanzas SAS"
+                subtitle="Aprende de forma práctica cómo funciona nuestra asesoría"
+                speaker="Susfinanzas SAS & Williams Cruz"
+                description="Escucha esta canción explicativa donde conocerás paso a paso cómo la Ley 546 de 1999 te ayuda a reducir años de tu hipoteca y ahorrar millones de pesos sin cambiar de banco."
+                whatsappMessage="Hola! Escuché la canción explicativa de Susfinanzas SAS en la página web y deseo agendar mi estudio financiero sin costo."
+                badgeText="Audio Explicativo"
+              />
+            </div>
+
+            {/* CTA único y claro de WhatsApp para la sección multimedia */}
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
+              <a
+                href="https://wa.me/573169773057?text=Hola!%20Vi%20los%20videos%20y%20testimonios%20en%20la%20p%C3%A1gina%20web%20y%20deseo%20recibir%20asesor%C3%ADa."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-btn min-btn-whatsapp"
+              >
+                <Phone size={16} />
+                Asesoría Directa por WhatsApp (316 977 3057)
+              </a>
+            </div>
+          </div>
+
+          {/* 3 Tarjetas de Testimonios */}
+          <div className="grid-3" style={{ gap: '24px' }}>
+            {TESTIMONIALS.map((t) => (
+              <article key={t.nombre} className="min-card">
+                <div style={{ display: 'flex', gap: '3px', marginBottom: '16px' }} aria-label="5 de 5 estrellas">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} size={15} fill="var(--brand-accent)" color="var(--brand-accent)" />
+                  ))}
+                </div>
+
+                <p style={{ fontSize: '14.5px', color: 'var(--ink-secondary)', lineHeight: 1.65, flex: 1, marginBottom: '20px' }}>
+                  &ldquo;{t.texto}&rdquo;
+                </p>
+
+                <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: '16px' }}>
+                  <div style={{ fontWeight: 700, color: 'var(--ink-primary)', fontSize: '15px', marginBottom: '4px' }}>
+                    {t.nombre}
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', color: 'var(--ink-muted)', marginBottom: '12px' }}>
+                    <span>Banco: {t.banco}</span>
+                    <span style={{ fontWeight: 600, color: 'var(--brand-primary)' }}>{t.ahorro}</span>
+                  </div>
                   <a
-                    href="https://wa.me/573169773057?text=Hola!%20Vi%20el%20video%20de%20testimonio%20y%20deseo%20asesor%C3%ADa."
+                    href={`https://wa.me/573169773057?text=${encodeURIComponent(
+                      `Hola! Vi la opinión de ${t.nombre} sobre su caso con el banco ${t.banco} (Ahorro: ${t.ahorro}) y me gustaría recibir asesoría.`
+                    )}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="min-link"
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '6px',
-                      background: '#25D366',
-                      color: '#ffffff',
-                      padding: '7px 18px',
-                      borderRadius: '20px',
-                      fontSize: '12px',
-                      fontWeight: '700',
+                      fontSize: '13px',
+                      fontWeight: 600,
+                      color: 'var(--whatsapp-green)',
                       textDecoration: 'none',
-                      boxShadow: 'var(--shadow-sm)',
                     }}
                   >
-                    <Phone size={13} /> Contactar Asesor por WhatsApp
+                    <Phone size={13} />
+                    Consultar caso similar
                   </a>
                 </div>
-              </Card3D>
-            </div>
-
-            {/* FILA 3: CANCIÓN EXPLICATIVA E INTERACTIVA DE SUSFINANZAS SAS */}
-            <div style={{ width: '100%', maxWidth: '1020px' }}>
-              <AudioPlayerCard
-                src="/audio_2.mpeg"
-                title="🎵 'El Ritmo de tu Ahorro' - Canción Oficial Susfinanzas SAS"
-                subtitle="¡Aprende cantando cómo funciona nuestra asesoría!"
-                speaker="Susfinanzas SAS & Williams Cruz"
-                description="🎧 Escucha esta canción explicativa donde aprenderás paso a paso cómo la Ley 546 de 1999 te ayuda a reducir años de tu hipoteca y ahorrar millones de pesos sin cambiar de banco."
-                whatsappMessage="Hola! Escuché la canción explicativa de Susfinanzas SAS en la página web y deseo agendar mi estudio financiero sin costo."
-                badgeText="🎶 CANCIÓN EXPLICATIVA"
-              />
-            </div>
-
-          </div>
-
-          <div className="grid-3" style={{ gap: '20px' }}>
-            {[
-              {
-                nombre: 'Andrés Morales',
-                banco: 'Davivienda',
-                ahorro: 'Redujo de 15 a 9 años',
-                texto: 'Estaba pagando una cuota altísima y sentía que todo se iba a intereses. Con la asesoría de Williams Cruz logré reducir 6 años de cuotas sin cambiarme de banco. Excelente servicio y muy transparente.',
-                stars: 5,
-              },
-              {
-                nombre: 'Sandra Milena',
-                banco: 'Bancolombia',
-                ahorro: 'Ahorro de $38 millones',
-                texto: 'Mi banco no me explicaba cómo hacer abonos inteligentes de forma legal. Williams redactó toda la solicitud y en menos de 45 días ya tenía mi nuevo extracto con menos cuotas pendientes.',
-                stars: 5,
-              },
-              {
-                nombre: 'Carlos E. Restrepo',
-                banco: 'Banco de Bogotá',
-                ahorro: 'Redujo 7.5 años de plazo',
-                texto: 'Excelente servicio. Hacen el estudio gratis y te dicen con exactitud cuánto ahorrarás. Todo el trámite es directo con tu banco actual. Muy satisfecho con el resultado y acompañamiento.',
-                stars: 5,
-              },
-            ].map((t, idx) => (
-              <Card3D key={idx} variant="light" glowColor="blue">
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', height: '100%' }}>
-                  <div style={{ display: 'flex', gap: '4px' }}>
-                    {Array.from({ length: t.stars }).map((_, i) => (
-                      <Star key={i} size={16} fill="var(--accent-yellow)" color="var(--accent-yellow)" />
-                    ))}
-                  </div>
-                  <p style={{ fontSize: '14px', color: 'var(--text-medium)', fontStyle: 'italic', flex: 1 }}>
-                    "{t.texto}"
-                  </p>
-                  <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: '12px', marginTop: '8px' }}>
-                    <div style={{ fontWeight: '700', color: 'var(--primary-dark)', fontSize: '15px' }}>{t.nombre}</div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--text-light)', marginBottom: '8px' }}>
-                      <span>Banco: {t.banco}</span>
-                      <span style={{ fontWeight: '600', color: 'var(--accent-blue)' }}>{t.ahorro}</span>
-                    </div>
-                  </div>
-                  {/* Pie de página con botón de WhatsApp */}
-                  <div style={{ padding: '12px 10px', backgroundColor: 'var(--bg-light)', borderTop: '1px solid var(--border-light)', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center', marginTop: 'auto', borderRadius: '8px', width: '100%' }}>
-                    <span style={{ fontSize: '10.5px', fontWeight: '800', color: 'var(--primary-dark)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                      💬 Consulta caso similar:
-                    </span>
-                    <a
-                      href={`https://wa.me/573169773057?text=${encodeURIComponent(`Hola! Vi la opinión de ${t.nombre} sobre su caso con el banco ${t.banco} (Ahorro: ${t.ahorro}) y me gustaría recibir asesoría.`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '4px',
-                        background: '#25D366',
-                        color: '#ffffff',
-                        padding: '6px 12px',
-                        borderRadius: '20px',
-                        fontSize: '11px',
-                        fontWeight: '700',
-                        textDecoration: 'none',
-                        boxShadow: 'var(--shadow-sm)',
-                        width: '100%',
-                        textAlign: 'center'
-                      }}
-                    >
-                      <Phone size={12} /> Preguntar por este caso
-                    </a>
-                  </div>
-                </div>
-              </Card3D>
+              </article>
             ))}
           </div>
         </div>
       </section>
-
     </div>
   );
 }

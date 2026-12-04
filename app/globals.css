@@ -344,3 +344,424 @@ body {
     min-width: unset !important;
   }
 }
+
+/* ==========================================================================
+   MINIMALIST DESIGN SYSTEM TOKENS & COMPONENTS
+   ========================================================================== */
+:root {
+  /* Semantic Surface & Ink Tokens */
+  --surface-canvas: #ffffff;
+  --surface-subtle: #f8fafc;
+  --surface-elevated: #ffffff;
+  --surface-dark: #0f172a;
+  --surface-dark-elevated: #1e293b;
+
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --ink-inverse: #ffffff;
+  --ink-inverse-muted: rgba(255, 255, 255, 0.72);
+
+  --brand-primary: #1d4ed8;
+  --brand-primary-hover: #1e40af;
+  --brand-primary-soft: rgba(29, 78, 216, 0.06);
+  --brand-accent: #d97706;
+  --brand-accent-soft: rgba(217, 119, 6, 0.08);
+  --whatsapp-green: #16a34a;
+  --whatsapp-green-hover: #15803d;
+
+  --hairline: #e2e8f0;
+  --hairline-strong: #cbd5e1;
+  --hairline-dark: rgba(255, 255, 255, 0.12);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+/* Accessible Focus Ring */
+.min-focus:focus-visible,
+.min-btn:focus-visible,
+.min-link:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+/* Section Rhythm */
+.min-section {
+  padding: 96px 0;
+  background-color: var(--surface-canvas);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.min-section-subtle {
+  padding: 96px 0;
+  background-color: var(--surface-subtle);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.min-section-dark {
+  padding: 96px 0;
+  background-color: var(--surface-dark);
+  color: var(--ink-inverse);
+}
+
+.min-hero {
+  padding: 88px 0 96px 0;
+  background-color: var(--surface-canvas);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Typography Scale */
+.min-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+}
+
+.min-eyebrow-dark {
+  color: #93c5fd;
+}
+
+.min-pill-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  background-color: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  align-self: flex-start;
+}
+
+.min-h1 {
+  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+}
+
+.min-h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.min-h2-dark {
+  color: var(--ink-inverse);
+}
+
+.min-lead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  font-weight: 400;
+}
+
+.min-section-header {
+  max-width: 640px;
+  margin: 0 auto 56px auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Minimalist Cards */
+.min-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-subtle);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.min-card:hover {
+  border-color: var(--hairline-strong);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.min-card-dark {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--hairline-dark);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+/* Minimalist Buttons */
+.min-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.min-btn:active {
+  transform: scale(0.99);
+}
+
+.min-btn-primary {
+  background-color: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+.min-btn-primary:hover {
+  background-color: #1e293b;
+}
+
+.min-btn-accent {
+  background-color: var(--brand-primary);
+  color: var(--ink-inverse);
+}
+
+.min-btn-accent:hover {
+  background-color: var(--brand-primary-hover);
+}
+
+.min-btn-outline {
+  background-color: transparent;
+  color: var(--ink-primary);
+  border-color: var(--hairline-strong);
+}
+
+.min-btn-outline:hover {
+  border-color: var(--ink-primary);
+  background-color: var(--surface-subtle);
+}
+
+.min-btn-whatsapp {
+  background-color: var(--whatsapp-green);
+  color: var(--ink-inverse);
+}
+
+.min-btn-whatsapp:hover {
+  background-color: var(--whatsapp-green-hover);
+}
+
+/* Minimalist Media Frame */
+.min-media-frame {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+.min-media-caption {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface-canvas);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* Minimalist Progress Bar */
+.min-progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.min-progress-fill-blue {
+  height: 100%;
+  background: #60a5fa;
+  border-radius: var(--radius-pill);
+}
+
+.min-progress-fill-amber {
+  height: 100%;
+  background: #fbbf24;
+  border-radius: var(--radius-pill);
+}
+
+/* Minimalist Hero Note */
+.min-hero-note {
+  padding: 16px 20px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--brand-primary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 768px) {
+  .min-section,
+  .min-section-subtle,
+  .min-section-dark {
+    padding: 64px 0;
+  }
+
+  .min-hero {
+    padding: 56px 0 64px 0;
+  }
+
+  .min-card,
+  .min-card-dark {
+    padding: 24px;
+  }
+
+  .min-section-header {
+    margin-bottom: 40px;
+  }
+}
+
+@keyframes minSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.min-spin {
+  animation: minSpin 1s linear infinite;
+}
+
+/* Responsive Chatbot & Mobile Polish */
+.min-chat-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.min-chat-dialog-compact {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: min(390px, calc(100vw - 32px));
+  height: min(560px, calc(100dvh - 48px));
+  z-index: 1000;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+.min-chat-dialog-expanded {
+  position: fixed;
+  inset: 24px;
+  max-width: 880px;
+  max-height: 720px;
+  margin: auto;
+  z-index: 1000;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+  overflow: hidden;
+}
+
+.min-chat-page-wrapper {
+  padding: 36px 0;
+  min-height: calc(100dvh - 140px);
+}
+
+.min-chat-page-box {
+  height: min(680px, calc(100dvh - 220px));
+  min-height: 440px;
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  background-color: var(--surface-canvas);
+}
+
+.min-hero-visual {
+  width: 100%;
+  max-width: 460px;
+  height: 400px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-card);
+  justify-self: center;
+  background: var(--surface-subtle);
+}
+
+@media (max-width: 640px) {
+  .min-hero-visual {
+    height: 290px;
+  }
+  .min-chat-fab {
+    bottom: 16px;
+    right: 16px;
+    gap: 8px;
+  }
+
+  .min-chat-fab-label {
+    padding: 8px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  .min-chat-dialog-compact,
+  .min-chat-dialog-expanded {
+    inset: 8px;
+    bottom: 8px;
+    right: 8px;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    border-radius: 16px;
+  }
+
+  .min-chat-expand-btn {
+    display: none !important;
+  }
+
+  .min-chat-page-wrapper {
+    padding: 16px 0 24px 0;
+  }
+
+  .min-chat-page-box {
+    height: calc(100dvh - 170px);
+    min-height: 400px;
+  }
+
+  .min-chat-input {
+    font-size: 16px !important;
+  }
+}

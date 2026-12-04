@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { Outfit } from 'next/font/google';
 import './globals.css';
 import React from 'react';
-import FloatingWhatsapp from '../components/ui/FloatingWhatsapp';
+import FloatingChatbot from '../components/ui/FloatingChatbot';
 import CookieBanner from '../components/ui/CookieBanner';
 import Navbar from '../components/ui/Navbar';
 
@@ -175,8 +175,8 @@ export default function RootLayout({
           </div>
         </footer>
 
-        {/* Botón flotante WhatsApp */}
-        <FloatingWhatsapp />
+        {/* Botón flotante Asistente RAG (con acceso directo a WhatsApp) */}
+        <FloatingChatbot />
 
         {/* Banner de Cookies y Privacidad */}
         <CookieBanner />
