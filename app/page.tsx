@@ -1,7 +1,4 @@
-'use client';
-
 import React from 'react';
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
   CheckCircle2,
@@ -70,36 +67,25 @@ const TESTIMONIALS = [
 ];
 
 export default function Home() {
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <div style={{ position: 'relative', overflowX: 'hidden', backgroundColor: 'var(--surface-canvas)' }}>
       {/* Panel de Notificaciones al cargar la página */}
       <NewsModal />
 
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION (Server-rendered para LCP inmediato) */}
       <section className="min-hero" aria-label="Presentación principal">
         <div className="container">
           <div className="grid-2" style={{ alignItems: 'center', gap: '48px' }}>
-            {/* Columna de texto */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}
-            >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
               <div className="min-pill-eyebrow">
                 <Sparkles size={14} color="var(--brand-primary)" />
                 <span>Williams Cruz · Asesor Financiero en Reducción Hipotecaria</span>
               </div>
 
-              <AnimatedTitle tag="h1" className="min-h1">
+              <h1 className="min-h1">
                 Rediseñamos Futuros,{' '}
                 <span style={{ color: 'var(--brand-primary)' }}>liberamos vidas</span>
-              </AnimatedTitle>
+              </h1>
 
               <p className="min-lead">
                 Con el respaldo de más de 1.000 profesionales aliados a nivel nacional, te ayudamos a liberarte de tu deuda hipotecaria mediante un sistema estratégico y humano que transforma la incertidumbre en tranquilidad financiera.
@@ -116,21 +102,13 @@ export default function Home() {
               </div>
 
               <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', paddingTop: '4px' }}>
-                <button
-                  type="button"
-                  className="min-btn min-btn-primary"
-                  onClick={() => scrollToSection('simulador-ahorro')}
-                >
+                <a href="#simulador-ahorro" className="min-btn min-btn-primary">
                   Auditar mi Crédito con Extracto
                   <ArrowRight size={17} />
-                </button>
-                <button
-                  type="button"
-                  className="min-btn min-btn-outline"
-                  onClick={() => scrollToSection('servicios-categorias')}
-                >
+                </a>
+                <a href="#servicios-categorias" className="min-btn min-btn-outline">
                   Ver Servicios
-                </button>
+                </a>
               </div>
 
               <div
@@ -150,17 +128,12 @@ export default function Home() {
                 </div>
                 <span>Haciendo de Colombia un país de menos deudores y más propietarios.</span>
               </div>
-            </motion.div>
+            </div>
 
             {/* Visual 3D en marco minimalista */}
-            <motion.div
-              className="min-hero-visual"
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div className="min-hero-visual">
               <FinancialEcosystem3D />
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -220,15 +193,10 @@ export default function Home() {
                 </li>
               </ul>
 
-              <button
-                type="button"
-                className="min-btn min-btn-primary"
-                onClick={() => scrollToSection('simulador-ahorro')}
-                style={{ width: '100%' }}
-              >
+              <a href="#simulador-ahorro" className="min-btn min-btn-primary" style={{ width: '100%' }}>
                 Auditar mi Crédito con Extracto
                 <ArrowRight size={16} />
-              </button>
+              </a>
             </article>
 
             {/* Servicio 2 */}
@@ -274,15 +242,10 @@ export default function Home() {
                 </li>
               </ul>
 
-              <button
-                type="button"
-                className="min-btn min-btn-outline"
-                onClick={() => scrollToSection('quiz-lead')}
-                style={{ width: '100%' }}
-              >
+              <a href="#quiz-lead" className="min-btn min-btn-outline" style={{ width: '100%' }}>
                 Consultar Cambio a Pesos
                 <ArrowRight size={16} />
-              </button>
+              </a>
             </article>
           </div>
         </div>
@@ -302,7 +265,6 @@ export default function Home() {
           </div>
 
           <div className="grid-2" style={{ alignItems: 'center', gap: '48px' }}>
-            {/* Columna izquierda: Testimonio editorial y métricas */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
               <blockquote className="min-card-dark" style={{ margin: 0 }}>
                 <Quote size={20} color="#93c5fd" style={{ marginBottom: '14px' }} />
@@ -338,7 +300,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Columna derecha: Imagen de equipo y 2 cifras clave */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'center' }}>
               <div
                 style={{
@@ -548,12 +509,12 @@ export default function Home() {
             </p>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '40px', marginBottom: '56px' }}>
-            {/* Video de presentación 16:9 */}
-            <div style={{ width: '100%', maxWidth: '920px', margin: '0 auto' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '36px', marginBottom: '56px' }}>
+            {/* Videos horizontales 16:9 lado a lado en escritorio */}
+            <div className="grid-2" style={{ gap: '24px' }}>
               <div className="min-media-frame">
                 <div className="min-media-caption">
-                  <span>Video de Presentación Institucional</span>
+                  <span>Presentación Institucional</span>
                   <span style={{ fontSize: '12px', color: 'var(--ink-muted)', fontWeight: 500 }}>Susfinanzas SAS</span>
                 </div>
                 <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', background: '#000000' }}>
@@ -563,6 +524,24 @@ export default function Home() {
                     playsInline
                     preload="metadata"
                     style={{ width: '100%', height: '100%', objectFit: 'contain', position: 'absolute', top: 0, left: 0 }}
+                  />
+                </div>
+              </div>
+
+              <div className="min-media-frame">
+                <div className="min-media-caption">
+                  <span>Testimonio · Experiencia de Éxito Real</span>
+                </div>
+                <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', background: '#000000' }}>
+                  <iframe
+                    width="100%"
+                    height="100%"
+                    src="https://www.youtube.com/embed/xWrkPvQNR-k?start=3"
+                    title="Testimonio de cliente satisfecho"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    style={{ border: 'none', position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
                   />
                 </div>
               </div>
@@ -605,27 +584,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Video testimonio YouTube 16:9 */}
-            <div style={{ width: '100%', maxWidth: '820px', margin: '0 auto' }}>
-              <div className="min-media-frame">
-                <div className="min-media-caption">
-                  <span>Video Testimonio · Experiencia de Éxito Real</span>
-                </div>
-                <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', background: '#000000' }}>
-                  <iframe
-                    width="100%"
-                    height="100%"
-                    src="https://www.youtube.com/embed/xWrkPvQNR-k?start=3"
-                    title="Testimonio de cliente satisfecho"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    style={{ border: 'none', position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
-                  />
-                </div>
-              </div>
-            </div>
-
             {/* Audio explicativo */}
             <div style={{ width: '100%', maxWidth: '920px', margin: '0 auto' }}>
               <AudioPlayerCard
@@ -639,7 +597,7 @@ export default function Home() {
               />
             </div>
 
-            {/* CTA único y claro de WhatsApp para la sección multimedia */}
+            {/* CTA único y claro de WhatsApp */}
             <div style={{ display: 'flex', justifyContent: 'center' }}>
               <a
                 href="https://wa.me/573169773057?text=Hola!%20Vi%20los%20videos%20y%20testimonios%20en%20la%20p%C3%A1gina%20web%20y%20deseo%20recibir%20asesor%C3%ADa."
@@ -648,7 +606,7 @@ export default function Home() {
                 className="min-btn min-btn-whatsapp"
               >
                 <Phone size={16} />
-                Asesoría Directa por WhatsApp (316 977 3057)
+                Asesoría Directa por WhatsApp
               </a>
             </div>
           </div>
