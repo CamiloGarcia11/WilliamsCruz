@@ -45,36 +45,81 @@ const INITIAL_MESSAGE: ChatEntry = {
     '¡Hola! Bienvenido a **Susfinanzas SAS**. Estoy aquí para resolver tus dudas sobre reducción de hipoteca (Ley 546 de 1999), cambio de UVR a Pesos o estudio gratuito. ¿En qué te puedo ayudar?',
 };
 
+const WHATSAPP_URL =
+  'https://wa.me/573169773057?text=Hola%20Williams!%20Deseo%20recibir%20asesor%C3%ADa%20sobre%20mi%20cr%C3%A9dito%20de%20vivienda.';
+
+function WhatsAppInlineButton({ keyId }: { keyId: string }) {
+  return (
+    <a
+      key={keyId}
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '4px',
+        padding: '2px 9px',
+        margin: '0 2px',
+        borderRadius: '9999px',
+        backgroundColor: '#16a34a',
+        color: '#ffffff',
+        fontSize: '12px',
+        fontWeight: 600,
+        textDecoration: 'none',
+        verticalAlign: 'middle',
+        lineHeight: 1.5,
+      }}
+    >
+      <Phone size={11} />
+      <span>WhatsApp</span>
+    </a>
+  );
+}
+
 function renderInlineFormatting(text: string): React.ReactNode[] {
+  // Ocultar cualquier número telefónico si llegara a aparecer y reemplazarlo por WhatsApp
+  const normalizedText = text.replace(/(\+?57\s*)?\(?316\)?[\s-]*977[\s-]*3057/g, 'WhatsApp');
+
   const parts: React.ReactNode[] = [];
-  const regex = /(\*\*[^*]+\*\*|\*[^*\n]+\*)/g;
+  const regex = /(\[[^\]]+\]\(https?:\/\/[^)]+\)|\*\*[^*]+\*\*|\*[^*\n]+\*|\bWhatsApp\b)/gi;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let keyIdx = 0;
 
-  while ((match = regex.exec(text)) !== null) {
+  while ((match = regex.exec(normalizedText)) !== null) {
     if (match.index > lastIndex) {
-      parts.push(text.slice(lastIndex, match.index));
+      parts.push(normalizedText.slice(lastIndex, match.index));
     }
     const token = match[0];
-    if (token.startsWith('**') && token.endsWith('**')) {
-      parts.push(
-        <strong key={`b-${keyIdx++}`} style={{ fontWeight: 700 }}>
-          {token.slice(2, -2)}
-        </strong>
-      );
+
+    if (/^\[[^\]]+\]\(https?:\/\/wa\.me\/[^)]+\)$/i.test(token) || /^whatsapp$/i.test(token)) {
+      parts.push(<WhatsAppInlineButton key={`wa-${keyIdx}`} keyId={`wa-${keyIdx++}`} />);
+    } else if (token.startsWith('**') && token.endsWith('**')) {
+      const inner = token.slice(2, -2);
+      if (/^whatsapp$/i.test(inner.trim())) {
+        parts.push(<WhatsAppInlineButton key={`wa-${keyIdx}`} keyId={`wa-${keyIdx++}`} />);
+      } else {
+        parts.push(
+          <strong key={`b-${keyIdx++}`} style={{ fontWeight: 700 }}>
+            {inner}
+          </strong>
+        );
+      }
     } else if (token.startsWith('*') && token.endsWith('*')) {
       parts.push(
         <em key={`i-${keyIdx++}`} style={{ fontStyle: 'italic' }}>
           {token.slice(1, -1)}
         </em>
       );
+    } else {
+      parts.push(token);
     }
     lastIndex = regex.lastIndex;
   }
 
-  if (lastIndex < text.length) {
-    parts.push(text.slice(lastIndex));
+  if (lastIndex < normalizedText.length) {
+    parts.push(normalizedText.slice(lastIndex));
   }
 
   return parts;
@@ -521,19 +566,25 @@ export default function RagChatPanel({ mode, onToggleExpand, onClose }: RagChatP
             <div style={{ flex: 1 }}>
               <div>{error}</div>
               <a
-                href="https://wa.me/573169773057"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  display: 'inline-block',
-                  marginTop: '6px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  marginTop: '8px',
+                  padding: '5px 12px',
+                  borderRadius: '9999px',
+                  backgroundColor: '#16a34a',
                   fontSize: '12px',
                   fontWeight: 600,
-                  color: '#991b1b',
-                  textDecoration: 'underline',
+                  color: '#ffffff',
+                  textDecoration: 'none',
                 }}
               >
-                También puedes escribirnos por WhatsApp (+57 316 977 3057)
+                <Phone size={12} />
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
