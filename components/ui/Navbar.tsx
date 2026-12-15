@@ -2,6 +2,14 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { Menu, X } from 'lucide-react';
+
+const NAV_ITEMS = [
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/#como-funciona', label: 'Cómo funciona' },
+  { href: '/#respaldo', label: 'Respaldo' },
+  { href: '/#preguntas', label: 'Preguntas' },
+];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -12,92 +20,96 @@ export default function Navbar() {
         position: 'sticky',
         top: 0,
         zIndex: 100,
-        background: 'rgba(255, 255, 255, 0.85)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        borderBottom: '1px solid var(--border-light)',
-        padding: '16px 0',
+        backgroundColor: 'rgba(255, 255, 255, 0.96)',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
+        borderBottom: '1px solid var(--hairline)',
       }}
     >
-      <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative' }}>
+      <div
+        className="container"
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          minHeight: '72px',
+          position: 'relative',
+        }}
+      >
         {/* Logo */}
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }} className="hover-scale">
+        <Link
+          href="/"
+          onClick={() => setMobileMenuOpen(false)}
+          style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}
+        >
           <img
             src="/logo-wc.png"
-            alt="Williams Cruz WC Logo"
+            alt="Williams Cruz"
             style={{
-              height: '38px',
+              height: '36px',
               width: 'auto',
-              objectFit: 'contain'
+              objectFit: 'contain',
             }}
           />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <span style={{ fontSize: '18px', fontWeight: '900', color: 'var(--primary-dark)', letterSpacing: '-0.5px', lineHeight: 1.1 }}>
-              Williams<span style={{ color: 'var(--accent-blue)' }}>Cruz</span>
+            <span
+              style={{
+                fontSize: '17px',
+                fontWeight: 800,
+                color: 'var(--ink-primary)',
+                letterSpacing: '-0.02em',
+                lineHeight: 1.15,
+              }}
+            >
+              Williams Cruz
             </span>
-            <span style={{ fontSize: '9px', fontWeight: '700', color: 'var(--text-light)', letterSpacing: '0.5px', textTransform: 'uppercase' }}>
-              Finanzas &amp; Vivienda
+            <span
+              style={{
+                fontSize: '10.5px',
+                fontWeight: 600,
+                color: 'var(--ink-muted)',
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase',
+              }}
+            >
+              Susfinanzas SAS
             </span>
           </div>
         </Link>
 
-        {/* Hamburger Icon for Mobile */}
+        {/* Mobile Toggle */}
         <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          style={{
-            background: 'transparent',
-            border: 'none',
-            cursor: 'pointer',
-            padding: '8px',
-            color: 'var(--primary-dark)',
-            zIndex: 110,
-          }}
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-expanded={mobileMenuOpen}
+          aria-label={mobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
           className="mobile-toggle"
         >
-          {mobileMenuOpen ? (
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          ) : (
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-          )}
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
-        {/* Menu Links */}
-        <nav 
-          className={`nav-menu ${mobileMenuOpen ? 'open' : ''}`}
-          style={{ display: 'flex', gap: '28px', alignItems: 'center' }}
+        {/* Navigation Links + Single Primary CTA */}
+        <nav
+          aria-label="Navegación principal"
+          className={`nav-menu nav-desktop-links ${mobileMenuOpen ? 'open' : ''}`}
         >
-          <Link onClick={() => setMobileMenuOpen(false)} href="/" style={{ color: 'var(--text-medium)', fontWeight: '600', fontSize: '15px', transition: 'var(--transition-smooth)' }}>
-            Inicio
-          </Link>
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="nav-link"
+            >
+              {item.label}
+            </Link>
+          ))}
 
-          {/* Asesoría Link */}
-          <Link onClick={() => setMobileMenuOpen(false)} href="/asesoria-credito-inmobiliario" style={{ color: 'var(--text-medium)', fontWeight: '600', fontSize: '15px', transition: 'var(--transition-smooth)' }}>
-            Asesoría Hipotecaria
-          </Link>
-
-          <Link onClick={() => setMobileMenuOpen(false)} href="/empresa" style={{ color: 'var(--text-medium)', fontWeight: '600', fontSize: '15px', transition: 'var(--transition-smooth)' }}>
-            Sobre Susfinanzas
-          </Link>
-
-          <Link onClick={() => setMobileMenuOpen(false)} href="/simulador" style={{ color: 'var(--text-medium)', fontWeight: '600', fontSize: '15px', transition: 'var(--transition-smooth)' }}>
-            Auditoría de Extracto
-          </Link>
           <Link
+            href="/#diagnostico"
             onClick={() => setMobileMenuOpen(false)}
-            href="/agendar"
-            style={{
-              padding: '10px 20px',
-              borderRadius: '20px',
-              backgroundColor: 'var(--primary-dark)',
-              color: '#ffffff',
-              fontWeight: '700',
-              fontSize: '14px',
-              transition: 'var(--transition-smooth)',
-              textAlign: 'center',
-            }}
-            className="hover-scale"
+            className="ed-btn ed-btn-primary ed-btn-sm"
           >
-            Agendar Estudio Gratis
+            Estudio Gratis
           </Link>
         </nav>
       </div>
